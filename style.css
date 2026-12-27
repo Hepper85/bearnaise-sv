@@ -1,0 +1,266 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("fonts/fraunces-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("fonts/fraunces-latin-standard-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ink: #203c30;
+  --muted: #596852;
+  --gold: #ffda69;
+  --line: #dedfd1;
+  --paper: #faf8ef;
+  --title: Fraunces, Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.45 "DM Sans", sans-serif;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, ul { margin: 0 }
+button, input { font: inherit; color: inherit; border: 0; padding: 0; background: none }
+button, summary, label, input[type="checkbox"] { cursor: pointer; touch-action: manipulation }
+button, .people, .brand, summary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+button { transition: background-color .15s, box-shadow .15s }
+button:active:not(:disabled) { transform: translateY(1px) }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid #956715; outline-offset: 3px }
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.wrap { width: min(1080px, 90%); margin-inline: auto }
+.bar, .heading, .hero, .stepper { display: flex; align-items: center; justify-content: space-between }
+header { border-bottom: 1px solid var(--line) }
+.bar { height: 80px }
+.brand { gap: 9px; font: 650 27px var(--title); letter-spacing: -.035em }
+.outline { border: 1px solid #b8c0af; border-radius: 30px; padding: 10px 19px; font-size: 15px }
+.outline:hover { background: #eeeee0 }
+
+.hero { padding: 15px 3% 21px 2%; gap: 2% }
+.title { padding-bottom: 10px }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .18em;
+  font-weight: 750;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+.eyebrow::before { content: ""; height: 3px; width: 34px; background: #eab239 }
+h1 {
+  font: 600 clamp(60px, 7.7vw, 94px)/.95 var(--title);
+  letter-spacing: -.025em;
+  margin-left: -.035em;
+}
+h1 em {
+  display: block;
+  width: fit-content;
+  position: relative;
+  font-weight: 450;
+  font-size: .9em;
+  color: #52693e;
+  letter-spacing: -.03em;
+}
+h1 svg { position: absolute; width: 104%; left: -1%; bottom: -.21em; height: .25em; stroke: none }
+.illustration { width: 52%; height: auto; margin-top: 5px }
+
+.calculator { display: grid; grid-template-columns: 46fr 54fr; gap: 24px }
+.card, #tables > div {
+  background: #fffefa;
+  border: 1px solid #e2e0d3;
+  border-radius: 23px;
+  padding: 28px 32px;
+  box-shadow: 0 5px 15px #41350906, 0 2px 3px #41350905;
+}
+h2 { font: 570 30px/1.2 var(--title); letter-spacing: -.035em }
+.heading { min-height: 38px; gap: 6px }
+.controls { display: flex; flex-direction: column; padding-bottom: 36px }
+.reset { gap: 5px; font-size: 14px; color: var(--muted); padding-block: 7px; font-weight: 550 }
+.reset svg { width: 17px }
+.reset:hover, summary:hover { text-decoration: underline; text-underline-offset: 4px }
+.modes { display: grid; grid-template-columns: 1fr 1.15fr; padding: 5px; margin-top: 24px; background: #f0f0e7; border-radius: 15px }
+.modes button { border-radius: 11px; height: 48px; font-size: 16px; gap: 9px }
+.modes svg { width: 22px; height: 22px; stroke-width: 1.6 }
+.modes button[aria-pressed=true] { background: var(--ink); color: white; box-shadow: 0 2px 5px #1e37251a }
+.modes button[aria-pressed=false]:hover { background: #e5e8dd }
+.stepper { flex: 1; padding: 25px 6%; min-height: 130px }
+.stepper button { width: 54px; aspect-ratio: 1; background: var(--gold); border-radius: 50%; flex: none }
+.stepper button:hover:not(:disabled) { background: #ffcc35 }
+.stepper svg { width: 28px; height: 28px; stroke-width: 2 }
+.field { display: flex; align-items: baseline; gap: 8px; line-height: 1 }
+#amount {
+  text-align: center;
+  font-size: clamp(42px, 4.7vw, 60px);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  min-width: 1ch;
+}
+#amount:hover { background: #f8f6ec }
+#unit { font-size: 25px; font-weight: 500; color: var(--muted) }
+#error:not(:empty) { text-align: center; font-size: 14px; margin: -15px 0 13px; color: #a63b21 }
+.presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px }
+.presets button { border-radius: 11px; height: 44px; font-size: 15px; border: 1px solid #dcded3; white-space: nowrap; font-weight: 550 }
+.presets button[aria-pressed=true], .presets button:hover { background: #fff3c9; border-color: #e9b533 }
+.presets button[aria-pressed=true] { box-shadow: inset 0 0 0 .5px #e9b533; font-weight: 700 }
+
+.people { font-weight: 650; font-size: 14px; gap: 7px; padding: 7px 14px; border-radius: 40px; background: #e9efdf; color: #3c5735 }
+.people svg { width: 18px; height: 18px }
+ul { list-style: none; padding: 0; margin-top: 13px }
+li label { display: flex; align-items: center; gap: 14px; min-height: 52px; font-size: 17px; font-weight: 500 }
+.food { width: 38px; height: 38px; background: url(ingredienser.svg) no-repeat center / 100% auto; flex: none }
+.leader { flex: 1; margin-top: 7px; height: 1px; background: repeating-linear-gradient(to right,#cdd1bd 0 2px,transparent 2px 6px) }
+strong { font-weight: 700; font-variant-numeric: tabular-nums }
+input[type="checkbox"] {
+  appearance: none;
+  margin: 0 0 0 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #c7cdbc;
+  display: grid;
+  place-content: center;
+  flex: none;
+}
+label:hover input[type="checkbox"] { border-color: #678359 }
+input[type="checkbox"]:checked { background: var(--ink); border-color: var(--ink) }
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: translateY(-1px) rotate(-45deg);
+}
+label:has(:checked) :is(.name, strong) { text-decoration: line-through; opacity: .58 }
+
+details { padding-bottom: 36px }
+summary { display: flex; list-style: none; width: fit-content; margin: 22px auto 0; padding: 10px; font-size: 15px; gap: 10px }
+summary::-webkit-details-marker { display: none }
+summary svg { width: 18px }
+details[open] .arrow { transform: rotate(180deg) }
+details:not([open]) .open, details[open] .closed { display: none }
+#tables > div { margin-top: 20px; overflow: auto; padding: 20px }
+table { width: 100%; text-align: right; border-collapse: collapse; white-space: nowrap }
+caption { text-align: left; font: 550 22px var(--title); padding: 0 10px 14px }
+td, th { padding: 10px 12px }
+th:first-child { text-align: left; position: sticky; left: -20px; background: #fffefa }
+thead th, thead th:first-child { background: #e9efdf }
+tbody tr { border-top: 1px solid var(--line) }
+
+@media (max-width: 1050px) {
+  .calculator { gap: 16px }
+  .card { padding-inline: 22px }
+  .stepper { padding-inline: 2% }
+  .presets { gap: 5px }
+  .presets button { font-size: 14px }
+  .modes button { gap: 6px; font-size: 15px }
+  li label { gap: 10px }
+  .hero { padding-block: 25px 32px }
+}
+@media (max-width: 850px) {
+  .bar { height: 68px }
+  .wrap { max-width: 600px }
+  .calculator { grid-template-columns: minmax(0, 1fr) }
+  .hero { padding: 25px 0 32px }
+  .eyebrow { font-size: 10px; margin-bottom: 12px; gap: 8px; letter-spacing: .14em }
+  .eyebrow::before { width: 21px; height: 2px }
+  h1 { font-size: min(8.7vw, 58px) }
+  .illustration { width: 52% }
+  .card { padding: 24px }
+  .stepper { min-height: 110px; padding: 18px 6% }
+  .stepper button { width: 48px }
+  #amount { font-size: 48px }
+  .modes { margin-top: 16px }
+  .presets { gap: 8px }
+}
+@media (max-width: 560px) {
+  .wrap { width: 92% }
+  .bar { height: 62px }
+  .brand { font-size: 21px; gap: 5px }
+  .brand img { width: 34px; height: 34px }
+  .outline { font-size: 13px; padding: 7px 12px; gap: 6px }
+  .outline svg { width: 17px; height: 17px }
+  .hero { padding: 28px 0 30px; gap: 0; position: relative }
+  .title { padding-bottom: 7px }
+  .eyebrow { font-size: clamp(8px, 2.2vw, 11px) }
+  h1 { font-size: 10.1vw }
+  .illustration { position: absolute; right: -2%; width: 49%; margin-top: 13px }
+  .card { border-radius: 18px; padding: 18px }
+  h2 { font-size: 24px }
+  .heading { min-height: 32px }
+  .reset { font-size: 13px; padding-block: 4px }
+  .modes { margin-top: 14px; padding: 4px; border-radius: 13px; grid-template-columns: .87fr 1.13fr }
+  .modes button { height: 42px; font-size: 14px; border-radius: 10px }
+  .modes svg { width: 19px; height: 19px }
+  .stepper { padding: 15px 4%; min-height: 94px }
+  .stepper button { width: 44px }
+  #amount { font-size: 42px }
+  #unit { font-size: 21px }
+  .presets { gap: 5px }
+  .presets button { font-size: clamp(12px, 3.35vw, 15px); height: 40px; border-radius: 9px }
+  .people { font-size: 13px; padding: 6px 10px; gap: 5px }
+  .people svg { width: 16px; height: 16px }
+  .ingredients { padding-bottom: 12px }
+  ul { margin-top: 10px }
+  li label { font-size: 15px; gap: 8px; min-height: 47px }
+  .food { width: 32px; height: 32px }
+  summary { margin-top: 10px }
+  #tables > div { padding: 8px; border-radius: 12px }
+  table { font-size: 13px }
+  caption { font-size: 18px; padding: 8px }
+  td, th { padding: 8px 6px }
+  th:first-child { left: -8px }
+}
+@media (max-width: 370px) {
+  .card { padding-inline: 12px }
+  h2 { font-size: 21px }
+  .stepper { padding-inline: 0 }
+  .modes button { font-size: 13px }
+  .field { gap: 4px }
+  #amount { font-size: 36px }
+  .presets { gap: 3px }
+  .food { width: 26px; height: 26px }
+  li label { gap: 5px; font-size: 14px }
+}
+@media print {
+  :root { background: white; color: black }
+  .wrap { width: 100%; max-width: none }
+  .hero { padding: 20px 0 34px }
+  .illustration { position: static; width: 40% }
+  h1 { font-size: 60px }
+  .controls, .outline, details, .sr-only { display: none }
+  .calculator { display: block }
+  .card { box-shadow: none; break-inside: avoid }
+  .food, input[type=checkbox] { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}

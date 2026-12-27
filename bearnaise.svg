@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 340">
+  <defs>
+    <linearGradient id="china" x2=".28" y2="1">
+      <stop stop-color="#fffdf3"/><stop offset=".54" stop-color="#fffef8"/><stop offset=".81" stop-color="#eee9d9"/><stop offset="1" stop-color="#c5c6ad"/>
+    </linearGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#e0a01a"/><stop offset=".36" stop-color="#ffce36"/><stop offset=".78" stop-color="#ffde59"/><stop offset="1" stop-color="#e5a528"/>
+    </linearGradient>
+    <radialGradient id="egg" cx=".28" cy=".2" r=".83">
+      <stop stop-color="#fff5d5"/><stop offset=".49" stop-color="#edbf83"/><stop offset=".85" stop-color="#cb8548"/><stop offset="1" stop-color="#aa713d"/>
+    </radialGradient>
+    <radialGradient id="yolk" cx=".31" cy=".22" r=".8">
+      <stop stop-color="#ffdc39"/><stop offset=".56" stop-color="#ffaf08"/><stop offset="1" stop-color="#e17d00"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#716343" stop-opacity=".46"/><stop offset="1" stop-color="#a18b5c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hatch" width="4" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v7" stroke="#413e2b" stroke-width=".76"/>
+    </pattern>
+    <pattern id="specks" width="21" height="19" patternUnits="userSpaceOnUse" fill="#573e1f">
+      <circle cx="2" cy="5" r=".75"/><circle cx="7" cy="15" r="1"/><circle cx="13" cy="9" r=".5"/><circle cx="12" cy="3" r=".6"/><circle cx="19" cy="11" r=".9"/>
+    </pattern>
+    <filter id="paper" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".048" numOctaves="3" result="wave" seed="12"/>
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="3.1" xChannelSelector="R" yChannelSelector="G" result="drawing"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" result="grain" seed="8"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+      <feComposite in2="drawing" operator="in"/>
+      <feBlend in2="drawing" mode="multiply"/>
+    </filter>
+    <g id="leaf" stroke="#394525" stroke-width="1.25">
+      <path d="M0 0Q15-20 66-14C42-11 20 7 0 0Z" fill="#8ca044"/>
+      <path d="M1 0Q27-7 58-13Q18 6 1 0Z" fill="#5a742c" stroke="none"/>
+      <path d="M0 0Q17-6 55-12M13-4l11-6M23-6l11-5M33-8l9-4" fill="none" stroke-width=".85"/>
+    </g>
+    <g id="sprig">
+      <path d="M-1 1Q79-8 178-49Q107-16 0 3Z" fill="#8c9d4c" stroke="#435124" stroke-width="1.6"/>
+      <use xlink:href="#leaf" transform="translate(30 -3) rotate(-52) scale(1.13 1.4)"/>
+      <use xlink:href="#leaf" transform="translate(39 -6) rotate(7) scale(1.32 -1.2)"/>
+      <use xlink:href="#leaf" transform="translate(55 -10) rotate(-29) scale(1.02 1.3)"/>
+      <use xlink:href="#leaf" transform="translate(74 -14) rotate(-8) scale(1.26 -1.2)"/>
+      <use xlink:href="#leaf" transform="translate(90 -19) rotate(-45)"/>
+      <use xlink:href="#leaf" transform="translate(105 -24) rotate(-16) scale(.93 -1)"/>
+      <use xlink:href="#leaf" transform="translate(119 -29) rotate(-26) scale(.85 .9)"/>
+      <use xlink:href="#leaf" transform="translate(132 -32) rotate(-18) scale(1 -.82)"/>
+      <use xlink:href="#leaf" transform="translate(145 -36) rotate(-11) scale(.88 .85)"/>
+    </g>
+    <g id="pepper" stroke="#493d25" stroke-width="1.3">
+      <ellipse cx="3" cy="4" rx="8" ry="3" fill="url(#shadow)" stroke="none"/>
+      <circle r="5.6" fill="#e2c185"/>
+      <path d="M-4 3Q3 4 4-4Q8 5-1 5ZM-2-3l1 2 3-2" fill="#897145" stroke-width=".9"/>
+    </g>
+    <g id="bits" stroke="#536020" stroke-width="3.6">
+      <path d="M2 3l5 1m16 13 3-3m18-3 6 2m4-15 2 1m15 19 3 2M90 5l-4 2"/>
+      <path d="M9 10l-2 2m31-9 4-1m15 23 5-2m15-17 3 2" stroke="#84932f" stroke-width="2.6"/>
+    </g>
+  </defs>
+  <g fill="url(#shadow)">
+    <ellipse cx="330" cy="263" rx="277" ry="36"/>
+    <ellipse cx="332" cy="263" rx="132" ry="19"/>
+    <ellipse cx="501" cy="278" rx="120" ry="22"/>
+    <ellipse cx="144" cy="275" rx="128" ry="16"/>
+  </g>
+  <g stroke="#383927" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#paper)">
+    <!-- Estragon bag kanden -->
+    <use xlink:href="#sprig" transform="translate(254 227) rotate(-116) scale(.76 -1)"/>
+    <use xlink:href="#sprig" transform="translate(244 241) rotate(-147) scale(1.18 1.03)"/>
+    <use xlink:href="#sprig" transform="translate(231 246) rotate(-154) scale(1.04 -1.25)"/>
+    <!-- Hank og fod -->
+    <path d="M454 110C481 72 502 36 547 42C602 49 599 117 554 150C524 175 476 174 455 207L431 194ZM463 167C493 146 514 155 546 124C573 98 571 60 542 60C513 58 507 96 486 109Z" fill="url(#china)" fill-rule="evenodd"/>
+    <path d="M465 182C481 159 521 161 552 132Q588 97 569 62Q604 116 541 156L481 181L454 206ZM489 96Q528 36 556 65Q525 47 497 104Z" fill="url(#hatch)" stroke="none" opacity=".8"/>
+    <path d="M476 99C498 62 517 45 543 47M568 76Q581 112 541 139M498 158Q480 162 464 174" fill="none" stroke-width="1.2"/>
+    <path d="M261 213C262 234 214 231 216 249C215 277 408 282 421 252C426 232 375 239 376 213Z" fill="url(#china)"/>
+    <path d="M232 239C250 260 385 263 407 240M217 246C223 273 405 276 421 248" fill="none" stroke-width="1.65"/>
+    <path d="M225 239Q238 251 280 251L265 225L382 225L406 240Q382 269 238 249Z" fill="url(#hatch)" opacity=".72" stroke="none"/>
+    <!-- Porcelæn -->
+    <path d="M89 66C149 61 176 77 218 75C316 73 427 39 491 86C528 113 482 206 406 232C363 248 282 245 244 230C166 200 191 144 89 73Q83 69 89 66Z" fill="url(#china)"/>
+    <path d="M109 81C188 108 177 188 284 216C344 232 450 198 482 143Q466 196 407 229Q326 260 234 224C174 188 176 135 109 81Z" stroke="none" fill="#b5b79e" opacity=".44"/>
+    <path d="M102 79Q160 109 195 163C218 197 243 212 279 222Q249 210 234 193Q306 238 401 215Q466 196 494 142Q452 266 268 237C170 211 193 143 102 79Z" fill="url(#hatch)" stroke="none" opacity=".72"/>
+    <path d="M124 92C187 136 208 138 280 144Q397 154 477 122M174 139Q202 202 268 223M209 185Q225 202 248 210M364 234Q437 225 468 177M410 217Q454 195 469 167M454 170l-11 14m22-27-4 7" fill="none" stroke-width="1.1"/>
+    <path d="M102 82Q192 152 344 145Q459 142 501 103M131 106Q210 160 344 151Q465 145 499 113" stroke="#496345" fill="none" stroke-width="2.4"/>
+    <path d="M203 157Q227 175 269 179M281 180l13 1" stroke="#fff" stroke-width="6" fill="none"/>
+    <!-- Kant og sauce -->
+    <path d="M89 66C144 61 179 78 222 72C311 59 415 38 488 81C570 133 212 178 89 73Q83 69 89 66Z" fill="#fffdf0"/>
+    <path d="M101 70Q135 68 178 78C243 94 403 18 490 94Q502 113 422 124C356 139 168 139 101 70Z" fill="#d2c7a5" stroke-width="1.65"/>
+    <path d="M112 74Q138 70 189 83C225 92 317 58 390 67Q454 67 488 98C459 139 197 157 112 74Z" fill="url(#cream)" stroke="#91611b" stroke-width="1.55"/>
+    <path d="M157 85C192 98 228 100 284 86Q375 66 427 85C390 80 350 83 309 94Q260 112 320 115Q422 120 459 99Q445 123 326 125C247 125 212 107 157 85Z" fill="#fff08c" stroke="none"/>
+    <path d="M229 97Q268 98 325 80M366 117Q393 118 412 111M274 114l-15-5M394 74q23 3 30 7" fill="none" stroke="#fff9cd" stroke-width="4"/>
+    <path d="M327 100Q418 76 447 98M209 104Q228 114 242 114M286 105Q296 97 318 96" stroke="#dd9514" stroke-width="2" fill="none"/>
+    <use xlink:href="#bits" transform="translate(211 95) scale(.87 .8)"/>
+    <use xlink:href="#bits" transform="translate(402 123) rotate(181) scale(1 .94)"/>
+    <use xlink:href="#bits" transform="translate(393 74) rotate(10) scale(.86 .8)"/>
+    <use xlink:href="#bits" transform="translate(327 74) rotate(-6) scale(.68 .8)"/>
+    <path d="M119 75l7 3m31 8 6 1m24 3-3 2m12 6 2 1m94 21 5 1m126-10 4-3m12 1 4-1" stroke="#556023" stroke-width="3.6"/>
+    <use xlink:href="#sprig" transform="translate(289 102) rotate(-12) scale(.6 .59)"/>
+    <use xlink:href="#leaf" transform="translate(323 91) rotate(-105) scale(.73 .86)"/>
+    <use xlink:href="#leaf" transform="translate(322 93) rotate(-151) scale(.85 .75)"/>
+    <!-- Æg og æggeskal -->
+    <path id="whole" d="M440 247C422 214 479 152 520 163C554 173 562 224 528 250C501 271 454 273 440 247Z" fill="url(#egg)"/>
+    <path d="M442 247Q500 268 534 213Q545 195 535 177C590 255 461 297 442 247Z" fill="url(#hatch)" stroke="none" opacity=".57"/>
+    <path d="M448 224Q483 144 535 176Q567 244 482 263Z" fill="url(#specks)" stroke="none" opacity=".56"/>
+    <path d="M463 203q9-14 27-22m-32 28-2 4" stroke="#fff4cc" stroke-width="4" fill="none"/>
+    <path d="M515 255L523 241L538 236L540 230L560 229L571 218L583 220L595 211L604 221Q619 266 579 283Q536 298 515 255Z" fill="#fff7db"/>
+    <path d="M524 256C525 229 560 205 583 230Q593 243 591 268L545 277Z" fill="url(#yolk)" stroke="#8f520e" stroke-width="1.8"/>
+    <path d="M538 239Q544 229 554 229M534 245l-1 2" fill="none" stroke="#fff7c0" stroke-width="4.3"/>
+    <path d="M515 255L529 252L541 258L552 249L565 248L572 239L581 243L589 229L596 230L604 220Q623 275 574 286Q535 295 515 255Z" fill="url(#egg)"/>
+    <path d="M522 263Q565 302 605 234Q607 270 578 284Q541 295 522 263Z" fill="url(#hatch)" stroke="none" opacity=".64"/>
+    <path d="M552 250l-2 11-7 4 4 7m35-28-3 10" fill="none" stroke-width="1.4"/>
+    <!-- Frisk estragon og peberkorn -->
+    <use xlink:href="#sprig" transform="translate(270 274) rotate(184) scale(1.21 -1.1)"/>
+    <use xlink:href="#sprig" transform="translate(254 273) rotate(180) scale(.96 .76)"/>
+    <use xlink:href="#pepper" transform="translate(54 221)"/>
+    <use xlink:href="#pepper" transform="translate(69 227) scale(.78)"/>
+    <use xlink:href="#pepper" transform="translate(315 290) rotate(12)"/>
+    <use xlink:href="#pepper" transform="translate(391 278) scale(1.15)"/>
+    <use xlink:href="#pepper" transform="translate(404 282) scale(.82)"/>
+    <use xlink:href="#pepper" transform="translate(429 297) rotate(-27)"/>
+    <use xlink:href="#pepper" transform="translate(453 279) scale(.92)"/>
+  </g>
+</svg>
